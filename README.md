@@ -1,59 +1,41 @@
+English | [繁體中文](README.zh-TW.md)
+
 # PCBuild-zh
 
-> [!WARNING]
-> 本專案已停止開發，不再提供功能更新、部署維護或使用支援。
->
-> Repository 保留作為早期原型、系統設計嘗試與開發歷程紀錄，不建議直接用於實際購買決策或正式環境。
+**Archived: early prototype, no longer under active development.** The last version is [`v1.0.0`](https://github.com/C6Yelan/PCBuild-zh/releases/tag/v1.0.0). The repository is kept as a record of technical exploration.
 
-PCBuild-zh 是一個以台灣零售零件資料為基礎的中文 AI 電腦配單原型。
+PCBuild-zh was an early personal project that tried to combine AI with PC parts selection and build recommendations, using Taiwan retail parts data and Traditional Chinese answers. It did not fully reach the product goals originally planned, and main development has stopped.
 
-專案嘗試將需求理解、零件檢索、相容性規則與中文回答整合成一套可追溯的處理流程，而不是只依賴語言模型直接產生配單。
+## What it explored
 
-## 專案狀態
+The prototype tried to connect requirement understanding, parts retrieval, compatibility rules and LLM answers in a traceable pipeline, instead of letting a language model generate a build directly.
 
-開發已停止，最後保留版本為 [`v1.0.0`](../../releases/tag/v1.0.0)。
+- **Retrieval**: PostgreSQL full-text search over the parts catalog, with optional Typesense. It is keyword-based retrieval; the project does not use embeddings or a vector database.
+- **Compatibility rules**: candidates are filtered by rules such as CPU and motherboard socket, memory generation, case support for board size, and an estimated PSU wattage. The rules are incomplete.
+- **LLM answers**: requests go to OpenAI-compatible providers (a Google GenAI client is also included), and responses pass through text checks before they are returned.
+- **Data pipeline**: a crawler for public CoolPC (原價屋) pages, followed by parse, validation, staging and catalog merge steps.
+- **Application and operations**: a FastAPI backend with account handling, a static web front end, Docker Compose deployment, and Loki/Grafana observability settings.
 
-停止開發前已完成的主要內容：
+## Status and limitations
 
-- FastAPI 後端與靜態前端
-- 基本帳號驗證與聊天流程
-- 零件 crawler 與 catalog 資料管線
-- Retrieval、context pack 與部分相容性規則
-- Request、snapshot、staging 與 quarantine 等追蹤資料
-- Smoke test、provider health 與 release check 等驗收工具
+- Recommendation quality and budget allocation were not fully evaluated.
+- Compatibility rules are incomplete and cannot replace manual checks.
+- Parts data may be out of date.
+- Some flows remain at prototype stage.
+- Not suitable as a basis for real purchasing decisions or production use.
 
-## 已知限制
+## Relation to PartsRadarTW
 
-- 推薦品質與預算分配未完成充分驗證。
-- 相容性規則仍不完整，不能取代人工檢查。
-- 零件資料可能已經過期。
-- 部分流程仍停留在原型或 MVP 階段。
-- 線上 Demo 可能停止運作。
-- 本專案不適合直接作為正式購買或商業服務依據。
+PCBuild-zh and [PartsRadarTW](https://github.com/C6Yelan/PartsRadarTW) work on the same problem area: Taiwan PC parts data. After this prototype, the work moved to a separate data-platform direction, price search and tracking, in a new repository written in TypeScript. PartsRadarTW is a new codebase and does not build on this one.
 
-## 專案結構
+## Documentation
 
-- `web/`：靜態前端與聊天、帳號相關資產
-- `backend/api/`、`backend/core/`：FastAPI routes、設定、middleware 與 logging
-- `backend/services/chat/`：Retrieval、context pack、規則檢查與追蹤流程
-- `backend/services/crawler/`、`backend/services/catalog/`：零件資料擷取、整理與查詢
-- `backend/tools/`、`observability/`：維運工具與觀測設定
+- [Documentation index](docs/README.md)
+- [Project architecture](docs/project-architecture.md)
+- [Smoke test](docs/SMOKE_TEST.md)
+- [Releases](https://github.com/C6Yelan/PCBuild-zh/releases)
 
-更多內容可參考：
-
-- [文件索引](docs/README.md)
-- [專案架構](docs/project-architecture.md)
-- [Smoke Test](docs/SMOKE_TEST.md)
-- [Release 紀錄](../../releases)
-
-## 保留原因
-
-雖然本專案沒有繼續發展成完整產品，但仍保留以下開發經驗：
-
-- 將 RAG、規則檢查與資料管線整合進實際應用
-- 設計可追溯的 AI 處理流程
-- 整理 FastAPI 專案結構、測試與維運文件
-- 理解從概念原型發展到可靠產品時，資料品質、規則完整度與驗證流程的重要性
+Main directories: `web/` (static front end), `backend/api/` and `backend/core/` (FastAPI), `backend/services/chat/` (retrieval, context pack, rule checks), `backend/services/crawler/` and `backend/services/catalog/` (data collection and queries), `backend/tools/` and `observability/` (operations).
 
 ## License
 
